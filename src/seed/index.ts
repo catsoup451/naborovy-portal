@@ -46,7 +46,7 @@ async function seed() {
   }
 
   // 3. Vytvoření tříd
-  const getOrCreateTrida = async (skolaId: string, oznaceni: string, rocnik: number) => {
+  const getOrCreateTrida = async (skolaId: number, oznaceni: string, rocnik: number) => {
     const res = await payload.find({
       collection: 'tridy',
       where: { and: [{ skola: { equals: skolaId } }, { oznaceni: { equals: oznaceni } }] },
