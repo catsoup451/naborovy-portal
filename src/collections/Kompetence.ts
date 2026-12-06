@@ -1,3 +1,4 @@
+import type { CollectionConfig } from 'payload'
 import { pouzeTym } from '../access' //
 
 export const Kompetence: CollectionConfig = {

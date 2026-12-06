@@ -14,7 +14,7 @@ export async function seedTestUser(): Promise<void> {
 
   // Delete existing test user if any
   await payload.delete({
-    collection: 'users',
+    collection: 'uzivatele',
     where: {
       email: {
         equals: testUser.email,
@@ -24,8 +24,8 @@ export async function seedTestUser(): Promise<void> {
 
   // Create fresh test user
   await payload.create({
-    collection: 'users',
-    data: testUser,
+    collection: 'uzivatele',
+    data: { ...testUser, role: 'tym' },
   })
 }
 
@@ -36,7 +36,7 @@ export async function cleanupTestUser(): Promise<void> {
   const payload = await getPayload({ config })
 
   await payload.delete({
-    collection: 'users',
+    collection: 'uzivatele',
     where: {
       email: {
         equals: testUser.email,

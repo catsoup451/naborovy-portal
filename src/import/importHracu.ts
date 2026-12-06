@@ -1,4 +1,5 @@
 import type { Payload } from 'payload'
+import type { Hraci } from '../../payload-types'
 
 export interface ImportZaznam {
     hracId: string
@@ -16,8 +17,8 @@ export interface ImportZaznam {
 
 export async function importujVysledky(payload: Payload, zaznamy: ImportZaznam[]) {
     for (const z of zaznamy) {
-        let skolaId: string | undefined
-        let tridaId: string | undefined
+        let skolaId: number | undefined
+        let tridaId: number | undefined
 
         if (z.skolaKod) {
             const skolaRes = await payload.find({
@@ -26,7 +27,7 @@ export async function importujVysledky(payload: Payload, zaznamy: ImportZaznam[]
                 limit: 1,
                 overrideAccess: true,
             })
-            skolaId = skolaRes.docs[0]?.id as string | undefined
+            skolaId = skolaRes.docs[0]?.id
 
             if (skolaId && z.tridaOznaceni) {
                 const tridaRes = await payload.find({
@@ -40,7 +41,7 @@ export async function importujVysledky(payload: Payload, zaznamy: ImportZaznam[]
                     limit: 1,
                     overrideAccess: true,
                 })
-                tridaId = tridaRes.docs[0]?.id as string | undefined
+                tridaId = tridaRes.docs[0]?.id
             }
         }
 
@@ -61,7 +62,7 @@ export async function importujVysledky(payload: Payload, zaznamy: ImportZaznam[]
                     skola: skolaId,
                     trida: tridaId,
                     verejnost: z.verejnost,
-                },
+                } as Omit<Hraci, 'id' | 'token' | 'updatedAt' | 'createdAt'> as Hraci, // token doplní hook
                 overrideAccess: true,
             })
         }
